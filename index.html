@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cloud Tools Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="tag">Internal Platform</p>
+          <h1>Cloud Tools Hub</h1>
+          <p class="subtitle">
+            A vivid, modular dashboard for quick access to SSH, DHCP monitor, logging tools,
+            and script runners.
+          </p>
+        </div>
+        <button id="toggle-editor" class="ghost-button" aria-expanded="false">Edit Modules</button>
+      </header>
+
+      <section id="editor-panel" class="editor hidden" aria-hidden="true">
+        <h2>Module Editor</h2>
+        <p>Use this panel to add links, retire old tools, or reorder modules.</p>
+
+        <form id="module-form" class="module-form">
+          <label>
+            Name
+            <input required type="text" name="name" placeholder="e.g. DHCP Monitor" />
+          </label>
+          <label>
+            URL
+            <input required type="url" name="url" placeholder="https://internal.example.com/dhcp" />
+          </label>
+          <label>
+            Type
+            <select name="type">
+              <option value="link">Link</option>
+              <option value="shell">SSH / Shell</option>
+              <option value="script">Python Script</option>
+              <option value="logging">Logging</option>
+            </select>
+          </label>
+          <button type="submit" class="primary-button">Add Module</button>
+        </form>
+
+        <ul id="module-list" class="module-list" aria-live="polite"></ul>
+      </section>
+
+      <main>
+        <section class="controls">
+          <label class="search">
+            <span>Search tools</span>
+            <input id="search" type="search" placeholder="Filter by name or type" />
+          </label>
+          <div class="legend" id="type-filters"></div>
+        </section>
+
+        <section id="dashboard-grid" class="grid" aria-label="Dashboard Modules"></section>
+      </main>
+    </div>
+
+    <template id="module-card-template">
+      <article class="module-card">
+        <header>
+          <p class="chip"></p>
+          <h3></h3>
+        </header>
+        <p class="module-link"></p>
+        <a class="open-link" target="_blank" rel="noopener noreferrer">Open Tool</a>
+      </article>
+    </template>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
